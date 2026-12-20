@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "expense-tracker-270178406997",
+    "public": "frontend/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

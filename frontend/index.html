@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D3157P7J1P"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-D3157P7J1P');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Expense Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <h2>Cloud Expense Tracker</h2>
+        <button id="loginBtn">Sign in with Microsoft</button>
+        <button id="logoutBtn" hidden>Sign out</button>
+    </header>
+
+    <main>
+        <p id="message" role="status"></p>
+
+        <section id="welcome">
+            <h1>Welcome to Expense Tracker</h1>
+            <p>Sign in to manage your expenses and receipts.</p>
+        </section>
+
+        <section id="dashboard" hidden>
+            <p id="userName"></p>
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h1 id="total">0.00 TRY</h1>
+            </div>
+
+            <div class="card">
+                <h2>Add Expense</h2>
+                <form id="expenseForm">
+                    <label>Expense Name</label>
+                    <input id="name" type="text" required>
+
+                    <label>Amount (TRY)</label>
+                    <input id="amount" type="number"
+                           min="0.01" step="0.01" required>
+
+                    <label>Date</label>
+                    <input id="date" type="date" required>
+
+                    <label>Receipt (optional)</label>
+                    <input id="receipt" type="file"
+                           accept="image/png,image/jpeg,application/pdf">
+
+                    <button type="submit">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Recent Expenses</h2>
+                <div id="expenses">No expenses loaded.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>AWS + Google Cloud | Multi-Cloud Application</footer>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
