@@ -1,4 +1,4 @@
-﻿name: Terraform Plan
+name: Terraform Plan
 
 on:
   pull_request:
@@ -45,7 +45,7 @@ jobs:
       - name: Terraform Plan
         run: |
           terraform plan -input=false -no-color > "$RUNNER_TEMP/terraform-plan.log" 2>&1 || {
-            echo "Terraform Plan failed"
+            grep -E "^Error:" "$RUNNER_TEMP/terraform-plan.log" || true
             exit 1
           }
           grep -E '^Plan:|^No changes\.' "$RUNNER_TEMP/terraform-plan.log"
