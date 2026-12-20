@@ -44,7 +44,7 @@ jobs:
 
       - name: Terraform Plan
         run: |
-          terraform plan -input=false -no-color > "$RUNNER_TEMP/terraform-plan.log" 2>&1 || {
+          terraform plan -refresh=false -input=false -no-color > "$RUNNER_TEMP/terraform-plan.log" 2>&1 || {
             grep -E "^Error:" "$RUNNER_TEMP/terraform-plan.log" || true
             exit 1
           }
