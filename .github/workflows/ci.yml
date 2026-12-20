@@ -85,6 +85,8 @@ jobs:
         run: npm ci
 
       - name: Build production frontend
+        env:
+          VITE_API_URL: https://cxqlcy1i4c.execute-api.eu-north-1.amazonaws.com
         working-directory: frontend
         run: npm run build
 
@@ -106,4 +108,9 @@ jobs:
         run: |
           curl -fsSL https://expense-tracker-270178406997.web.app -o /tmp/live.html
           grep -Fq "G-D3157P7J1P" /tmp/live.html
+          JS_PATH=$(grep -oE 'src="/assets/[^"]+\.js"' /tmp/live.html | head -n 1 | cut -d '"' -f 2)
+          test -n "$JS_PATH"
+          curl -fsSL "https://expense-tracker-270178406997.web.app$JS_PATH" -o /tmp/live.js
+          grep -Fq "https://cxqlcy1i4c.execute-api.eu-north-1.amazonaws.com" /tmp/live.js
+          echo "API URL verification successful"
           echo "Deployment verification successful"
