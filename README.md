@@ -168,3 +168,15 @@ analytics, Terraform and CI/CD.
 ## Demo Video
 
 Video link: pending.
+
+## Cloud Cost Management
+
+### AWS Cost Explorer
+![AWS Cost Explorer](docs/screenshots/p1.png)
+
+### Google Cloud Billing
+![Google Cloud Billing](docs/screenshots/p2.png)
+
+### AWS Budget
+![AWS Budget](docs/screenshots/p3.png)
+
